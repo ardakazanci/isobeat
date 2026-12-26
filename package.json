@@ -2,7 +2,7 @@
   "name": "isobeat",
   "version": "0.1.0",
   "private": true,
-  "description": "Animated diagrams for mobile developers",
+  "description": "Animated SVG diagrams that explain how Android and iOS apps work",
   "type": "module",
   "license": "MIT",
   "engines": { "node": ">=20" },

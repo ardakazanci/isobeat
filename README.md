@@ -1,8 +1,8 @@
-# isobeat
+# isobeat: animated diagrams for mobile developers
 
 [Türkçe](README.tr.md)
 
-Small animated diagrams that explain how mobile apps work. A skill for Claude Code, and a plain command for everyone else.
+Animated SVG diagrams that explain how Android and iOS apps work: state, lifecycle, navigation, caching, coroutines and more. Use it as a Claude Code skill or as a plain command.
 
 <p align="center"><img src="gallery/en/cache-first.svg" width="640" alt="The screen reads from the database, and the network only updates it"></p>
 
@@ -16,7 +16,7 @@ Small animated diagrams that explain how mobile apps work. A skill for Claude Co
 
 ```bash
 git clone https://github.com/ardakazanci/isobeat.git
-cp -R isobeat/skills/isobeat ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -R isobeat/skills/isobeat ~/.claude/skills/
 ```
 
 Then ask in your own words:

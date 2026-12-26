@@ -1,8 +1,8 @@
-# isobeat
+# isobeat: mobil geliştiriciler için animasyonlu diyagramlar
 
 [English](README.md)
 
-Mobil uygulamaların nasıl çalıştığını anlatan küçük, animasyonlu diyagramlar. Claude Code için bir skill, diğer herkes için tek bir komut.
+Android ve iOS uygulamalarının nasıl çalıştığını anlatan animasyonlu SVG diyagramlar: state, yaşam döngüsü, gezinme, önbellek, coroutine ve daha fazlası. Claude Code skill’i olarak ya da tek bir komutla kullan.
 
 <p align="center"><img src="gallery/tr/cache-first.svg" width="640" alt="Ekran veritabanından okur, ağ yalnızca veritabanını günceller"></p>
 
@@ -16,7 +16,7 @@ Mobil uygulamaların nasıl çalıştığını anlatan küçük, animasyonlu diy
 
 ```bash
 git clone https://github.com/ardakazanci/isobeat.git
-cp -R isobeat/skills/isobeat ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -R isobeat/skills/isobeat ~/.claude/skills/
 ```
 
 Sonra kendi cümlelerinle iste:
