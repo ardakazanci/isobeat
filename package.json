@@ -1,0 +1,13 @@
+{
+  "name": "isobeat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Animated diagrams for mobile developers",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "gallery": "node skills/isobeat/scripts/render.mjs --all --out gallery",
+    "check": "node skills/isobeat/scripts/check.mjs gallery/en/*.svg gallery/tr/*.svg"
+  }
+}
