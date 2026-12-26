@@ -126,6 +126,24 @@ Köşedeki küçük `Android` ya da `Compose` yazısı, davranışın o platform
 
 Yeni bir tür, kısa bir dosyadan ibarettir. [Rehberde](skills/isobeat/references/new-type.md) eksiksiz bir örnek var (İngilizce). Pull request açmadan önce `npm run gallery` ve `npm run check` komutlarını çalıştır.
 
+## TODO
+
+- [x] Türkçe ve İngilizce metinleriyle 20 tür
+- [x] Açık tema, koyu tema ve azaltılmış hareket
+- [x] Sığmayan yazılar için otomatik kontrol
+- [ ] `Android` ve `Compose` türleri için hazır iOS metinleri
+- [ ] Bütün animasyonları Safari ve Firefox’ta izlemek
+- [ ] Uzun bir etiket bir şeklin üstüne gelince uyarmak
+- [ ] Kontrolleri her pull request’te çalıştırmak
+- [ ] Yeni türler: uygulama açılışı, dependency injection, gerçek zamanlı güncelleme
+- [ ] Daha fazla dil
+
+Eksik bir şey mi var? [Issue aç](https://github.com/ardakazanci/isobeat/issues).
+
+## Sponsor
+
+isobeat sana zaman kazandırıyorsa [GitHub Sponsors](https://github.com/sponsors/ardakazanci) ya da [Buy Me a Coffee](https://buymeacoffee.com/ardakazanci) üzerinden destek olabilirsin.
+
 ## Lisans
 
 [MIT](LICENSE)

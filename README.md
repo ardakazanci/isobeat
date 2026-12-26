@@ -126,6 +126,24 @@ A small `Android` or `Compose` in the corner means the behaviour belongs to that
 
 A new type is one short file. [This guide](skills/isobeat/references/new-type.md) has a complete example. Run `npm run gallery` and `npm run check` before you open a pull request.
 
+## TODO
+
+- [x] 20 types with English and Turkish words
+- [x] Light mode, dark mode and reduced motion
+- [x] Automatic check for text that does not fit
+- [ ] Ready-made iOS words for the `Android` and `Compose` types
+- [ ] Watch every animation in Safari and Firefox
+- [ ] Warn when a long label covers a shape
+- [ ] Run the checks on every pull request
+- [ ] New types: app startup, dependency injection, real-time updates
+- [ ] More languages
+
+Missing something? [Open an issue](https://github.com/ardakazanci/isobeat/issues).
+
+## Sponsor
+
+If isobeat saves you time, you can support it on [GitHub Sponsors](https://github.com/sponsors/ardakazanci) or [Buy Me a Coffee](https://buymeacoffee.com/ardakazanci).
+
 ## License
 
 [MIT](LICENSE)
