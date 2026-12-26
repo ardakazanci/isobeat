@@ -1,130 +1,156 @@
-# isobeat: mobil geliştiriciler için animasyonlu diyagramlar
+# isobeat
 
 [English](README.md)
 
-Android ve iOS uygulamalarının nasıl çalıştığını anlatan animasyonlu SVG diyagramlar: state, yaşam döngüsü, gezinme, önbellek, coroutine ve daha fazlası. Claude Code skill’i olarak ya da tek bir komutla kullan.
+Bu iş blogumdaki diyagramlarla başladı: bir Android ya da iOS uygulamasının içinde ne olduğunu gösteren küçük, hareketli çizimler. Burada 20 tanesi var. Bir de onları kendi yazına uyarlayan bir Claude Code skill’i.
 
-<p align="center"><img src="gallery/tr/cache-first.svg" width="640" alt="Ekran veritabanından okur, ağ yalnızca veritabanını günceller"></p>
+<img src="gallery/tr/cache-first.svg" width="640" alt="Ekran veritabanından okur, ağ yalnızca veritabanını günceller">
 
-- **20 tür.** Her biri mobil geliştiricilerin sık sorduğu bir soruyu yanıtlar
-- **Tek SVG dosyası.** JavaScript yok, bağımlılık yok. README’de, blogda, dokümanda çalışır
-- **Hareket ederken anlatır.** Her adımın kendi cümlesi vardır
-- **Okuyana uyar:** açık ve koyu tema, hareketi azaltanlar için sabit görüntü
-- **Türkçe ve İngilizce** hazır gelir, diğer diller için kendi metnini verirsin
+Hepsi düz SVG dosyası. README’ye ya da blog yazısına koyduğunda oynar, açık temada da koyu temada da.
 
-## Claude Code ile kullan
+## Kullanım
+
+Claude Code skill’i olarak:
 
 ```bash
 git clone https://github.com/ardakazanci/isobeat.git
 mkdir -p ~/.claude/skills && cp -R isobeat/skills/isobeat ~/.claude/skills/
 ```
 
-Sonra kendi cümlelerinle iste:
+Sonrasında “bu yazıya, ekran dönünce ViewModel’in neden yaşadığını gösteren bir diyagram ekle” demen yeterli.
 
-> Bu yazıya, ekran dönünce ViewModel’in neden yaşadığını gösteren bir diyagram ekle.
-
-## Claude olmadan kullan
-
-Node 20 veya daha yenisi yeterli.
+İstersen Claude’u hiç karıştırmadan komutu kendin çalıştır. Node 20 gerekiyor.
 
 ```bash
 cd isobeat/skills/isobeat
-node scripts/render.mjs --list
 node scripts/render.mjs cache-first --lang tr --out cache-first.svg
 ```
 
-Metinleri kendi kodundaki adlarla değiştir:
+Metinler Türkçe ve İngilizce geliyor. Değiştirmek için `--words` çıktısını kaydet, düzenle, `--text` ile geri ver.
 
-```bash
-node scripts/render.mjs cache-first --lang tr --words > words.json
-node scripts/render.mjs cache-first --lang tr --text words.json --out cache-first.svg
-```
+## Diyagramlar
 
-## Diyagram nasıl okunur
+<p align="center">
+<img src="gallery/tr/recomposition.svg" width="49%" alt="Arayüzün hangi parçaları yeniden çalışır?">
+<img src="gallery/tr/push.svg" width="49%" alt="Bildirim telefona nasıl ulaşır?">
+</p>
+<p align="center">
+<img src="gallery/tr/back-stack.svg" width="49%" alt="Geri nereye götürür?">
+<img src="gallery/tr/offline-sync.svg" width="49%" alt="Çevrimdışı yapılan değişikliklere ne olur?">
+</p>
 
-Kutu bir sahiptir, üstünde duranlar da onun tuttuklarıdır. Renk her zaman durumu gösterir:
+Mavi çalışıyor, açık mavi bekliyor, yeşil bitti, gri bırakıldı, kırmızı başarısız oldu. 20 diyagramın hepsi aşağıda, konularına göre.
 
-| Açık mavi | Mavi | Yeşil | Gri | Kırmızı |
-| --- | --- | --- | --- | --- |
-| bekliyor | çalışıyor | bitti | bırakıldı | başarısız |
+<details>
+<summary>State ve arayüz</summary>
 
-Köşedeki küçük `Android` ya da `Compose` yazısı, davranışın o platforma ait olduğunu söyler. Diğerlerinin iOS’taki adları [skill dosyasında](skills/isobeat/SKILL.md).
+Bir basış nasıl yeni ekrana dönüşür? `state-flow`
 
-## Galeri
+<img src="gallery/tr/state-flow.svg" width="560" alt="Bir basış nasıl yeni ekrana dönüşür?">
 
-### State ve arayüz
+Arayüzün hangi parçaları yeniden çalışır? `recomposition`
 
-<table>
-<tr>
-<td width="50%" valign="top"><img src="gallery/tr/state-flow.svg" alt="Bir basış nasıl yeni ekrana dönüşür?"><br><code>state-flow</code> Bir basış nasıl yeni ekrana dönüşür?</td>
-<td width="50%" valign="top"><img src="gallery/tr/recomposition.svg" alt="Arayüzün hangi parçaları yeniden çalışır?"><br><code>recomposition</code> Arayüzün hangi parçaları yeniden çalışır?</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="gallery/tr/state-scope.svg" alt="Hangi state ne kadar yaşar?"><br><code>state-scope</code> Hangi state ne kadar yaşar?</td>
-</tr>
-</table>
+<img src="gallery/tr/recomposition.svg" width="560" alt="Arayüzün hangi parçaları yeniden çalışır?">
 
-### Yaşam döngüsü
+Hangi state ne kadar yaşar? `state-scope`
 
-<table>
-<tr>
-<td width="50%" valign="top"><img src="gallery/tr/config-change.svg" alt="Ekran yeniden kurulunca ne yaşar?"><br><code>config-change</code> Ekran yeniden kurulunca ne yaşar?</td>
-<td width="50%" valign="top"><img src="gallery/tr/process-death.svg" alt="Sistem uygulamayı sonlandırınca ne geri gelir?"><br><code>process-death</code> Sistem uygulamayı sonlandırınca ne geri gelir?</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="gallery/tr/cancellation.svg" alt="Ekran kapanınca ne durur?"><br><code>cancellation</code> Ekran kapanınca ne durur?</td>
-<td width="50%" valign="top"><img src="gallery/tr/memory-leak.svg" alt="Kapanan ekran neden hâlâ bellekte?"><br><code>memory-leak</code> Kapanan ekran neden hâlâ bellekte?</td>
-</tr>
-</table>
+<img src="gallery/tr/state-scope.svg" width="560" alt="Hangi state ne kadar yaşar?">
 
-### Gezinme ve sistem
+</details>
 
-<table>
-<tr>
-<td width="50%" valign="top"><img src="gallery/tr/back-stack.svg" alt="Geri nereye götürür?"><br><code>back-stack</code> Geri nereye götürür?</td>
-<td width="50%" valign="top"><img src="gallery/tr/deep-link.svg" alt="Bağlantıyla açılan ekranın altında ne var?"><br><code>deep-link</code> Bağlantıyla açılan ekranın altında ne var?</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="gallery/tr/push.svg" alt="Bildirim telefona nasıl ulaşır?"><br><code>push</code> Bildirim telefona nasıl ulaşır?</td>
-<td width="50%" valign="top"><img src="gallery/tr/permission.svg" alt="İzin ne zaman istenmeli?"><br><code>permission</code> İzin ne zaman istenmeli?</td>
-</tr>
-</table>
+<details>
+<summary>Yaşam döngüsü</summary>
 
-### Veri
+Ekran yeniden kurulunca ne yaşar? `config-change`
 
-<table>
-<tr>
-<td width="50%" valign="top"><img src="gallery/tr/cache-first.svg" alt="Veri nereden okunur?"><br><code>cache-first</code> Veri nereden okunur?</td>
-<td width="50%" valign="top"><img src="gallery/tr/offline-sync.svg" alt="Çevrimdışı yapılan değişikliklere ne olur?"><br><code>offline-sync</code> Çevrimdışı yapılan değişikliklere ne olur?</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="gallery/tr/optimistic-update.svg" alt="Beğeni neden sunucudan önce görünür?"><br><code>optimistic-update</code> Beğeni neden sunucudan önce görünür?</td>
-<td width="50%" valign="top"><img src="gallery/tr/pagination.svg" alt="Sonraki sayfa ne zaman yüklenir?"><br><code>pagination</code> Sonraki sayfa ne zaman yüklenir?</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="gallery/tr/token-refresh.svg" alt="Üç istek aynı anda süresi dolmuş token’a rastlarsa?"><br><code>token-refresh</code> Üç istek aynı anda süresi dolmuş token’a rastlarsa?</td>
-</tr>
-</table>
+<img src="gallery/tr/config-change.svg" width="560" alt="Ekran yeniden kurulunca ne yaşar?">
 
-### İş ve performans
+Sistem uygulamayı sonlandırınca ne geri gelir? `process-death`
 
-<table>
-<tr>
-<td width="50%" valign="top"><img src="gallery/tr/effect-queue-cancel.svg" alt="Yeni iş eskisinin yerini alır"><br><code>effect-queue --variant cancel</code> Yeni iş eskisinin yerini alır</td>
-<td width="50%" valign="top"><img src="gallery/tr/effect-queue-queue.svg" alt="Yeni iş sırasını bekler"><br><code>effect-queue --variant queue</code> Yeni iş sırasını bekler</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="gallery/tr/main-thread.svg" alt="Arayüzü ne kilitliyor?"><br><code>main-thread</code> Arayüzü ne kilitliyor?</td>
-<td width="50%" valign="top"><img src="gallery/tr/background-work.svg" alt="Kullanıcı çıkınca iş biter mi?"><br><code>background-work</code> Kullanıcı çıkınca iş biter mi?</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="gallery/tr/frame-budget.svg" alt="Kaydırma neden takılır?"><br><code>frame-budget</code> Kaydırma neden takılır?</td>
-</tr>
-</table>
+<img src="gallery/tr/process-death.svg" width="560" alt="Sistem uygulamayı sonlandırınca ne geri gelir?">
 
-## Kendi türünü çiz
+Ekran kapanınca ne durur? `cancellation`
 
-Yeni bir tür, kısa bir dosyadan ibarettir. [Rehberde](skills/isobeat/references/new-type.md) eksiksiz bir örnek var (İngilizce). Pull request açmadan önce `npm run gallery` ve `npm run check` komutlarını çalıştır.
+<img src="gallery/tr/cancellation.svg" width="560" alt="Ekran kapanınca ne durur?">
+
+Kapanan ekran neden hâlâ bellekte? `memory-leak`
+
+<img src="gallery/tr/memory-leak.svg" width="560" alt="Kapanan ekran neden hâlâ bellekte?">
+
+</details>
+
+<details>
+<summary>Gezinme ve sistem</summary>
+
+Geri nereye götürür? `back-stack`
+
+<img src="gallery/tr/back-stack.svg" width="560" alt="Geri nereye götürür?">
+
+Bağlantıyla açılan ekranın altında ne var? `deep-link`
+
+<img src="gallery/tr/deep-link.svg" width="560" alt="Bağlantıyla açılan ekranın altında ne var?">
+
+Bildirim telefona nasıl ulaşır? `push`
+
+<img src="gallery/tr/push.svg" width="560" alt="Bildirim telefona nasıl ulaşır?">
+
+İzin ne zaman istenmeli? `permission`
+
+<img src="gallery/tr/permission.svg" width="560" alt="İzin ne zaman istenmeli?">
+
+</details>
+
+<details>
+<summary>Veri</summary>
+
+Veri nereden okunur? `cache-first`
+
+<img src="gallery/tr/cache-first.svg" width="560" alt="Veri nereden okunur?">
+
+Çevrimdışı yapılan değişikliklere ne olur? `offline-sync`
+
+<img src="gallery/tr/offline-sync.svg" width="560" alt="Çevrimdışı yapılan değişikliklere ne olur?">
+
+Beğeni neden sunucudan önce görünür? `optimistic-update`
+
+<img src="gallery/tr/optimistic-update.svg" width="560" alt="Beğeni neden sunucudan önce görünür?">
+
+Sonraki sayfa ne zaman yüklenir? `pagination`
+
+<img src="gallery/tr/pagination.svg" width="560" alt="Sonraki sayfa ne zaman yüklenir?">
+
+Üç istek aynı anda süresi dolmuş token’a rastlarsa? `token-refresh`
+
+<img src="gallery/tr/token-refresh.svg" width="560" alt="Üç istek aynı anda süresi dolmuş token’a rastlarsa?">
+
+</details>
+
+<details>
+<summary>İş ve performans</summary>
+
+Yeni iş eskisinin yerini alır `effect-queue --variant cancel`
+
+<img src="gallery/tr/effect-queue-cancel.svg" width="560" alt="Yeni iş eskisinin yerini alır">
+
+Yeni iş sırasını bekler `effect-queue --variant queue`
+
+<img src="gallery/tr/effect-queue-queue.svg" width="560" alt="Yeni iş sırasını bekler">
+
+Arayüzü ne kilitliyor? `main-thread`
+
+<img src="gallery/tr/main-thread.svg" width="560" alt="Arayüzü ne kilitliyor?">
+
+Kullanıcı çıkınca iş biter mi? `background-work`
+
+<img src="gallery/tr/background-work.svg" width="560" alt="Kullanıcı çıkınca iş biter mi?">
+
+Kaydırma neden takılır? `frame-budget`
+
+<img src="gallery/tr/frame-budget.svg" width="560" alt="Kaydırma neden takılır?">
+
+</details>
+
+Yeni bir tane çizmek istersen [bu örnekten](skills/isobeat/references/new-type.md) başla (İngilizce).
 
 ## TODO
 
@@ -142,8 +168,6 @@ Eksik bir şey mi var? [Issue aç](https://github.com/ardakazanci/isobeat/issues
 
 ## Sponsor
 
-isobeat sana zaman kazandırıyorsa [GitHub Sponsors](https://github.com/sponsors/ardakazanci) ya da [Buy Me a Coffee](https://buymeacoffee.com/ardakazanci) üzerinden destek olabilirsin.
+[GitHub Sponsors](https://github.com/sponsors/ardakazanci) ya da [Buy Me a Coffee](https://buymeacoffee.com/ardakazanci). Teşekkürler.
 
-## Lisans
-
-[MIT](LICENSE)
+MIT lisanslı.
