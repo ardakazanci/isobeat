@@ -1,5 +1,11 @@
 # isobeat
 
+[![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-D97757?logo=claude&logoColor=white)](skills/isobeat/SKILL.md)
+![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)
+![iOS](https://img.shields.io/badge/iOS-000000?logo=apple&logoColor=white)
+[![Sürüm](https://img.shields.io/github/v/tag/ardakazanci/isobeat?label=s%C3%BCr%C3%BCm&color=2f6be0)](https://github.com/ardakazanci/isobeat/tags)
+[![MIT lisansı](https://img.shields.io/github/license/ardakazanci/isobeat?label=lisans&color=2f6be0)](LICENSE)
+
 [English](README.md)
 
 Bu iş blogumdaki diyagramlarla başladı: bir Android ya da iOS uygulamasının içinde ne olduğunu gösteren küçük, hareketli çizimler. Burada 20 tanesi var. Bir de onları kendi yazına uyarlayan bir Claude Code skill’i.

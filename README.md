@@ -1,5 +1,11 @@
 # isobeat
 
+[![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-D97757?logo=claude&logoColor=white)](skills/isobeat/SKILL.md)
+![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)
+![iOS](https://img.shields.io/badge/iOS-000000?logo=apple&logoColor=white)
+[![Version](https://img.shields.io/github/v/tag/ardakazanci/isobeat?label=version&color=2f6be0)](https://github.com/ardakazanci/isobeat/tags)
+[![MIT license](https://img.shields.io/github/license/ardakazanci/isobeat?label=license&color=2f6be0)](LICENSE)
+
 [Türkçe](README.tr.md)
 
 This started as the diagrams on my blog: small animated drawings that show what happens inside an Android or iOS app. There are 20 of them here, and a Claude Code skill that fits them to your own text.
