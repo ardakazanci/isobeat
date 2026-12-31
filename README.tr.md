@@ -5,6 +5,8 @@
 ![iOS](https://img.shields.io/badge/iOS-000000?logo=apple&logoColor=white)
 [![Sürüm](https://img.shields.io/github/v/tag/ardakazanci/isobeat?label=s%C3%BCr%C3%BCm&color=2f6be0)](https://github.com/ardakazanci/isobeat/tags)
 [![MIT lisansı](https://img.shields.io/github/license/ardakazanci/isobeat?label=lisans&color=2f6be0)](LICENSE)
+[![GitHub üzerinden destek ol](https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/ardakazanci)
+[![Buy Me a Coffee ile destek ol](https://img.shields.io/badge/Buy_Me_a_Coffee-Destek-FFDD00?logo=buymeacoffee&logoColor=000000)](https://buymeacoffee.com/ardakazanci)
 
 [English](README.md)
 
